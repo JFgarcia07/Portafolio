@@ -1,0 +1,147 @@
+:host {
+  /** Colores del escritorio y de las ventanas claras */
+  --wallpaper: #2f5d62;
+  --window-bg: #ffffff;
+  --window-bar: #eceef2;
+  --window-border: #d6d9df;
+  --window-text: #1b1d22;
+  --window-text-muted: #4a4f59;
+  --taskbar-height: 3.25rem;
+
+  display: block;
+}
+
+.desktop {
+  position: relative;
+  height: 100dvh;
+  overflow: hidden;
+  background: var(--wallpaper);
+  font-family: var(--font-sans);
+}
+
+.icons {
+  position: absolute;
+  top: 2rem;
+  left: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.icon {
+  width: 5.25rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.375rem;
+  border-radius: 8px;
+  color: #ffffff;
+  font-size: 0.8125rem;
+  text-align: center;
+  text-decoration: none;
+  text-shadow: 0 1px 2px rgb(0 0 0 / 0.4);
+
+  &:hover {
+    background: rgb(255 255 255 / 0.12);
+  }
+}
+
+.glyph svg {
+  width: 2.75rem;
+  height: 2.75rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.windows {
+  position: absolute;
+  inset: 0 0 var(--taskbar-height) 0;
+
+  /** La capa no bloquea los clics a los iconos; las ventanas si los reciben */
+  pointer-events: none;
+}
+
+.taskbar {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: var(--taskbar-height);
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0 1rem;
+  background: rgb(15 20 28 / 0.88);
+  color: #ffffff;
+  font-size: 0.8125rem;
+  z-index: 100;
+}
+
+.start,
+.task,
+.lang {
+  min-height: 2.25rem;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 0.75rem;
+  border: 0;
+  border-radius: 8px;
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.start {
+  background: #ffffff;
+  color: #0f141c;
+  font-weight: 700;
+}
+
+.tasks {
+  display: flex;
+  gap: 0.5rem;
+  overflow-x: auto;
+  margin-right: auto;
+}
+
+.task {
+  background: rgb(255 255 255 / 0.12);
+  color: #ffffff;
+  white-space: nowrap;
+
+  &.is-active {
+    background: rgb(255 255 255 / 0.28);
+  }
+}
+
+.lang {
+  color: #ffffff;
+  font-family: var(--font-mono);
+  border: 1px solid rgb(255 255 255 / 0.35);
+}
+
+.clock {
+  font-family: var(--font-mono);
+  min-width: 3rem;
+  text-align: right;
+}
+
+/** Celular: los iconos se vuelven una cuadricula de apps */
+@media (max-width: 767px) {
+  .icons {
+    inset: 1.5rem 1rem auto 1rem;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    justify-items: center;
+  }
+
+  .tasks {
+    display: none;
+  }
+
+  .start {
+    margin-right: auto;
+  }
+}

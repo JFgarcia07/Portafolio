@@ -1,0 +1,71 @@
+<div class="desktop">
+  <nav class="icons" [attr.aria-label]="language.ui().desktop">
+    @for (icon of icons(); track icon.app) {
+      <a class="icon" [routerLink]="icon.url">
+        <span class="glyph" aria-hidden="true">
+          @switch (icon.app) {
+            @case ('about') {
+              <svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" /><path d="M14 3v5h5M9 13h6M9 17h6" /></svg>
+            }
+            @case ('projects') {
+              <svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></svg>
+            }
+            @case ('terminal') {
+              <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2" /><path d="M7 9l3 3-3 3M12 15h5" /></svg>
+            }
+            @case ('contact') {
+              <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="M3 7l9 6 9-6" /></svg>
+            }
+          }
+        </span>
+        {{ icon.label }}
+      </a>
+    }
+    <a class="icon" href="/cv.pdf" download>
+      <span class="glyph" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" /><path d="M14 3v5h5M12 11v6M9 14l3 3 3-3" /></svg>
+      </span>
+      CV.pdf
+    </a>
+  </nav>
+
+  <main class="windows">
+    @for (w of manager.windows(); track w.app; let i = $index) {
+      @if (!w.minimized) {
+        <app-window
+          [app]="w.app"
+          [title]="language.ui().appTitle[w.app]"
+          [position]="w.position"
+          [active]="manager.active() === w.app"
+          [current]="language.page() === w.app"
+          [layer]="i + 1"
+        >
+          <ng-container *ngComponentOutlet="contentFor(w.app)" />
+        </app-window>
+      }
+    }
+  </main>
+
+  <footer class="taskbar" [attr.aria-label]="language.ui().taskbar">
+    <a class="start" [routerLink]="homeUrl()" [attr.aria-label]="language.ui().home">jf</a>
+    <div class="tasks">
+      @for (w of manager.windows(); track w.app) {
+        <button
+          type="button"
+          class="task"
+          [class.is-active]="manager.active() === w.app"
+          [attr.aria-pressed]="manager.active() === w.app"
+          (click)="toggle(w.app)"
+        >
+          {{ language.ui().appTitle[w.app] }}
+        </button>
+      }
+    </div>
+    <a class="lang" [routerLink]="language.otherLangUrl()" [attr.aria-label]="language.ui().switchLang" [attr.hreflang]="language.otherLang()">
+      {{ language.otherLang().toUpperCase() }}
+    </a>
+    <span class="clock">{{ clock() }}</span>
+  </footer>
+
+  <router-outlet />
+</div>

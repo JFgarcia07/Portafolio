@@ -1,0 +1,9 @@
+<div class="about">
+  <h1 class="hello">{{ language.ui().aboutHello }} {{ owner }}</h1>
+  <p class="bio">{{ language.ui().aboutBio }}</p>
+  <ul class="stack">
+    @for (tech of stack; track tech) {
+      <li>{{ tech }}</li>
+    }
+  </ul>
+</div>

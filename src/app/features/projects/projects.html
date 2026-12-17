@@ -1,0 +1,8 @@
+<ul class="list">
+  @for (item of items(); track item.folder) {
+    <li class="row">
+      <span class="folder">{{ item.folder }}</span>
+      <span class="status">{{ item.status }}</span>
+    </li>
+  }
+</ul>

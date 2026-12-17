@@ -1,0 +1,101 @@
+.window {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: min(35rem, calc(100% - 2rem));
+  max-height: calc(100% - 2rem);
+  display: flex;
+  flex-direction: column;
+  background: var(--window-bg);
+  color: var(--window-text);
+  border: 1px solid var(--window-border);
+  border-radius: 12px;
+  box-shadow: 0 12px 32px rgb(0 0 0 / 0.18);
+  overflow: hidden;
+  pointer-events: auto;
+  animation: open var(--duration-base, 200ms) var(--ease-out, ease-out);
+
+  &.is-active {
+    box-shadow: 0 18px 48px rgb(0 0 0 / 0.32);
+  }
+
+  &:focus-visible {
+    outline: 3px solid var(--color-link);
+    outline-offset: 2px;
+  }
+}
+
+.titlebar {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.625rem 0.875rem;
+  background: var(--window-bar);
+  border-bottom: 1px solid var(--window-border);
+  cursor: grab;
+  user-select: none;
+}
+
+.controls {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.control {
+  width: 0.875rem;
+  height: 0.875rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+
+  /** Area tactil mas grande que el circulo visible */
+  position: relative;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: -0.5rem;
+  }
+
+  &.close { background: #e5534b; }
+  &.minimize { background: #e8b23a; }
+  &.idle { background: #3fb85f; cursor: default; }
+}
+
+.title {
+  margin: 0;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--window-text-muted);
+}
+
+.body {
+  overflow: auto;
+}
+
+@keyframes open {
+  from { opacity: 0; }
+}
+
+/** Celular: solo la ventana de la pagina actual, a pantalla completa */
+@media (max-width: 767px) {
+  .window {
+    position: fixed;
+    inset: 0 0 var(--taskbar-height) 0;
+    width: auto;
+    max-height: none;
+    border-radius: 0;
+    border: 0;
+    transform: none !important;
+    animation: none;
+
+    &:not(.is-current) {
+      display: none;
+    }
+  }
+
+  .titlebar {
+    cursor: default;
+  }
+}

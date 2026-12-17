@@ -99,7 +99,34 @@ Títulos enormes, degradados en movimiento y secciones que se arman al hacer scr
 
 También se pueden mezclar (por ejemplo, A con un toque de B en la página de proyectos).
 
-### ✅ Elegido: B. Terminal interactiva (14 dic 2026)
+### ✅ Elegido definitivo: escritorio de sistema operativo (15 dic 2026)
+
+Se compararon 6 propuestas en un lienzo (terminal, bento, revista, escritorio, plano técnico y mapa de metro): https://claude.ai/artifact/JrsYhMAmtHv6up83KHptUF. Se eligió el **escritorio**.
+
+**Concepto:** el portafolio es un pequeño sistema operativo ("jfOS", nombre provisional). Tiene fondo de color, íconos en el escritorio, ventanas y barra de tareas. **La terminal no se pierde: pasa a ser una de las apps del escritorio** (todo lo descrito abajo sigue valiendo dentro de su ventana).
+
+**Apps (ventanas):**
+
+| App | Ruta ES / EN | Contenido |
+|---|---|---|
+| `sobre-mi.txt` | `/es/sobre-mi` · `/en/about` | Presentación, stack, foto |
+| Proyectos | `/es/proyectos` · `/en/projects` | Lista tipo explorador de archivos; cada proyecto abre su caso de estudio |
+| Caso de estudio | `/es/proyectos/:slug` | Ventana grande con el caso completo |
+| Terminal | `/es/terminal` · `/en/terminal` | La terminal interactiva |
+| CV.pdf | — | Descarga directa del PDF |
+| Contacto | `/es/contacto` · `/en/contact` | Formulario (Netlify Forms) y enlaces |
+
+**Comportamiento:**
+- **Cada ventana tiene su URL.** Abrir "Proyectos" cambia la dirección a `/es/proyectos`; entrar directo a esa URL abre el escritorio con esa ventana abierta. Así el prerender y Google siguen viendo cada sección como una página con contenido real.
+- En `/es` (inicio) se abren por defecto `sobre-mi.txt` y `Proyectos`, como en la propuesta.
+- **Ventanas arrastrables** con `@angular/cdk/drag-drop`, enfocar al hacer clic (pasa al frente), cerrar y minimizar. La barra de tareas muestra las ventanas abiertas, el idioma y la hora.
+- **Un servicio "gestor de ventanas"** con signals: ventanas abiertas, orden (z-index), ventana activa y minimizadas. Es la pieza técnica central para explicar en entrevistas, junto con el servicio de comandos de la terminal.
+- **Celular:** no hay espacio para ventanas flotantes. Los íconos se muestran como cuadrícula de apps y cada ventana se abre a pantalla completa, con botón para volver.
+- **Accesibilidad:** cada ventana es un `section` con `role="dialog"` (no modal) y `aria-labelledby` apuntando a su título. Los íconos y botones de la barra son `<a>` o `<button>` reales. `Esc` cierra la ventana activa, se puede navegar con Tab y al abrir una ventana el foco pasa a ella.
+- **`prefers-reduced-motion`:** sin animación de abrir y cerrar ventanas.
+- **Fondo:** color sólido configurable (verde azulado `#2f5d62` por defecto).
+
+### (Anterior) Terminal interactiva, ahora una app dentro del escritorio (14 dic 2026)
 
 **Cómo funciona la portada:**
 - Al cargar, la terminal "escribe" una presentación corta (nombre, rol, una línea sobre ti) y sugiere escribir `help`.

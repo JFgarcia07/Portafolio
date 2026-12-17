@@ -1,0 +1,27 @@
+<section
+  class="window"
+  [class.is-active]="active()"
+  [class.is-current]="current()"
+  [style.z-index]="layer()"
+  role="dialog"
+  [attr.aria-labelledby]="'win-title-' + app()"
+  tabindex="-1"
+  cdkDrag
+  cdkDragBoundary=".desktop"
+  [cdkDragFreeDragPosition]="position()"
+  (cdkDragEnded)="dragEnded($event)"
+  (pointerdown)="bringToFront()"
+  (keydown.escape)="manager.close(app())"
+>
+  <header class="titlebar" cdkDragHandle>
+    <div class="controls">
+      <button type="button" class="control close" [attr.aria-label]="language.ui().close" (click)="manager.close(app())"></button>
+      <button type="button" class="control minimize" [attr.aria-label]="language.ui().minimize" (click)="manager.minimize(app())"></button>
+      <span class="control idle" aria-hidden="true"></span>
+    </div>
+    <h2 class="title" [id]="'win-title-' + app()">{{ title() }}</h2>
+  </header>
+  <div class="body">
+    <ng-content />
+  </div>
+</section>
